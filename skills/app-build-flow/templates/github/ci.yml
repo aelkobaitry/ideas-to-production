@@ -1,0 +1,66 @@
+# Starting point for a Node app. Copy to .github/workflows/ci.yml and adjust the scripts.
+# Every job name here becomes a required check in ruleset.json.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Lint, types, tests and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Check formatting
+        run: npm run format:check
+      - name: Lint
+        run: npm run lint
+      - name: Type-check
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm test
+      - name: Build
+        run: npm run build
+
+  # Add once the app has a database: apply every migration to a fresh
+  # Postgres and run the database / row-level security tests.
+  # database:
+  #   name: Database migrations and policies
+  #   runs-on: ubuntu-latest
+  #   services:
+  #     postgres:
+  #       image: postgres:17
+  #       env:
+  #         POSTGRES_PASSWORD: postgres
+  #       ports: ['5432:5432']
+  #       options: >-
+  #         --health-cmd "pg_isready -U postgres" --health-interval 5s
+  #         --health-timeout 5s --health-retries 10
+  #   env:
+  #     DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+  #   steps:
+  #     - uses: actions/checkout@v5
+  #     - uses: actions/setup-node@v5
+  #       with: { node-version-file: .nvmrc, cache: npm }
+  #     - run: npm ci
+  #     - run: npm run test:db
+
+  # Add near the end of the build: Playwright against a local stack.
+  # e2e:
+  #   name: End-to-end tests
+  #   ...

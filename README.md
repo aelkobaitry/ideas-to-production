@@ -1,0 +1,48 @@
+# app-build-flow
+
+A Claude skill for building an app from idea to launch with agents. The humans decide what gets built and how it looks; a coder agent and a reviewer agent work a shared task sheet top-down, every PR gets reviewed until it's approved, and anything only a human can do lands on a list with a notification.
+
+## The flow in one screen
+
+1. **Spec** with an Open questions section.
+2. **Settle the open questions:** the agent proposes a pick for each, the humans choose.
+3. **Mockups** of the main screens, two style directions, the humans pick one.
+4. **Task sheet** with four tabs (Humans, Tasks, Suggestions queue, Bugs + ideas), a **repo** with CI, and a **branch rule** on `main` (PR required, CI required, no force push).
+5. **Build loop:** check Bugs + ideas → pick the next task whose dependencies are done → coder builds it with tests → reviewer reviews → coder fixes → repeat until approved → merge on green CI → update the sheet and notes.
+6. **Launch:** end-to-end tests, a production check, and the owner's own walkthrough.
+
+Agents never build unapproved scope, never do account or settings steps, and keep going on other tasks while something waits on a human. The build stops cleanly at usage limits and resumes from its working notes.
+
+## What's in here
+
+```
+.claude-plugin/          plugin + marketplace manifests (Claude Code)
+agents/coder.md          coder subagent
+agents/reviewer.md       reviewer subagent (read-only)
+skills/app-build-flow/
+  SKILL.md               the flow
+  templates/spec.md      v1 spec outline
+  templates/sheet/       the four sheet tabs: headers, dropdowns, rules, examples
+  templates/working-notes.md
+  templates/github/      ci.yml, ruleset.json, pr-body.md
+  prompts/               coder-task.md, reviewer-task.md, weekly-recap.md
+```
+
+## Install
+
+**Claude Code (plugin):**
+
+```
+/plugin marketplace add <owner>/app-build-flow
+/plugin install app-build-flow@app-build-flow
+```
+
+**Claude Code (just the skill):** copy `skills/app-build-flow/` into `~/.claude/skills/` (or a project's `.claude/skills/`), and `agents/*.md` into `~/.claude/agents/`.
+
+**claude.ai:** upload `skills/app-build-flow/SKILL.md` as a skill (Settings > Capabilities > Skills). The templates and agent prompts it points to are in this repo; paste them in when the skill asks for them.
+
+## Use it
+
+Ask Claude something like "Let's build a habit tracker that friends can share. Use the app build flow." It starts with the spec and open questions. Once the sheet and repo exist: "Start the build."
+
+Works best with a spreadsheet connector (Google Sheets) and GitHub access. Without a spreadsheet connector, the four tabs live as Markdown tables in `docs/build/` in the app's repo.

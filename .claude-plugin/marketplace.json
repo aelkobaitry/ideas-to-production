@@ -1,0 +1,11 @@
+{
+  "name": "app-build-flow",
+  "owner": { "name": "app-build-flow" },
+  "plugins": [
+    {
+      "name": "app-build-flow",
+      "source": "./",
+      "description": "Build an app from idea to launch with a coder agent and a reviewer agent working a shared task sheet, while the humans decide."
+    }
+  ]
+}
