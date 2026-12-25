@@ -103,7 +103,6 @@ The build runs for hours or days and will hit usage limits. It should stop clean
 
 - **Reviewer visible on GitHub.** Install the Claude GitHub app and add the review workflow (`/install-github-app` in Claude Code, or `anthropics/claude-code-action` with a review prompt) so every PR also gets a review posted on GitHub. It needs a Claude API key or subscription token saved as a repo secret, which is the humans' step. The in-session reviewer still gates merges.
 - **A database per preview.** With database branching (for example Supabase preview branches with the Vercel integration), every PR's preview link gets its own database, so the humans can click through a PR without touching production data. Check the provider's pricing first.
-- **Two tasks at once.** When the next two tasks share no dependencies and touch different areas, run two coders in separate git worktrees, each with its own reviewer. Merge one at a time and rebase the other. It finishes faster but uses usage limits about twice as fast, so turn it off when limits are tight.
 - **Hooks.** A pre-commit hook that runs the formatter and a secret scan saves review rounds on noise.
 
 ## Weekly recap (optional)
