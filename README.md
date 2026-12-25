@@ -4,9 +4,9 @@ A Claude skill for building an app from idea to launch with agents. The humans d
 
 ## The flow in one screen
 
-1. **Spec** with an Open questions section.
-2. **Settle the open questions:** the agent proposes a pick for each, the humans choose.
-3. **Mockups** of the main screens, two style directions, the humans pick one.
+1. **Spec** with acceptance criteria and an Open questions section.
+2. **Settle the open questions and conventions:** the agent proposes a pick for each, the humans choose; conventions go into the app repo's CLAUDE.md.
+3. **Mockups and a scope check** against a list of v1 basics, so gaps get decided before the build.
 4. **Task sheet** with four tabs (Humans, Tasks, Suggestions queue, Bugs + ideas), a **repo** with CI, and a **branch rule** on `main` (PR required, CI required, no force push).
 5. **Build loop:** check Bugs + ideas → pick the next task whose dependencies are done → coder builds it with tests → reviewer reviews → coder fixes → repeat until approved → merge on green CI → update the sheet and notes.
 6. **Launch:** end-to-end tests, a production check, and the owner's own walkthrough.
@@ -22,6 +22,8 @@ agents/reviewer.md       reviewer subagent (read-only)
 skills/app-build-flow/
   SKILL.md               the flow
   templates/spec.md      v1 spec outline
+  templates/v1-basics.md scope check before making tasks
+  templates/CLAUDE.md    the app repo's rules for agents
   templates/sheet/       the four sheet tabs: headers, dropdowns, rules, examples
   templates/working-notes.md
   templates/github/      ci.yml, ruleset.json, pr-body.md

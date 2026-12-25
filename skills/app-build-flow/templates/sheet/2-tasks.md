@@ -27,9 +27,9 @@ The master list. Agents work it top-down by Order.
 | T-07… | Schema tasks, one table group each | Backend | T-04, T-05 |
 | … | Server logic (anything that needs a secret key) | Backend | schema tasks |
 | … | App shell and navigation from the designs | Frontend | T-03, T-06 |
+| … | End-to-end test harness in CI (one smoke flow) | Infra | app shell |
 | … | Sign-up and sign-in | Frontend | shell, auth schema |
-| … | One task per screen, in dependency order | Frontend | shell + data |
-| T-(n-1) | End-to-end tests in CI | Infra | all screens |
+| … | One task per screen, in dependency order (each adds its e2e flow) | Frontend | shell + data + harness |
 | T-n | Launch (production check + owner walkthrough) | Infra | everything |
 
-The design-approval task blocks every frontend task. The open-questions task blocks every schema task it touches.
+The design-approval task blocks every frontend task. Mark tasks with tricky logic or state as **Hard** in Notes: they get a design note before code. The open-questions task blocks every schema task it touches.
