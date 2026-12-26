@@ -27,7 +27,7 @@ Ask the humans to do them in one sitting, early. Each becomes a row with numbere
 
 1. Hosting account, import the repo. `main` deploys the test site; the live app tracks a `production` branch.
 2. Two database projects, live and test, each connected to hosting for its own environment only, and each deploying migrations from its own branch.
-3. Branch rules on `main` and `production` from `ruleset.json`.
+3. Branch rules: `ruleset.json` on `main`, `production-ruleset.json` on `production`.
 4. Who sends the app's email (built-in sender limits, custom SMTP, or a domain with a mail service). Without it, sign-up confirmations and resets may not reach anyone outside the team.
 5. Secrets for scheduled jobs (e.g. a cron secret) and any server-only API keys, entered in the hosting settings.
 6. Domain: buy one now, later, or launch on the host's free address.

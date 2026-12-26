@@ -48,7 +48,7 @@ Every frontend task depends on the design-approval task.
 3. **Add CI** (`templates/github/ci.yml` is a Node starting point): lint, types, tests and build on every PR; add database and end-to-end jobs as soon as those exist.
 4. **One setup session for the humans.** Pre-fill the Humans tab with every account and settings step the whole build will need (`templates/sheet/1-humans.md` has the checklist): hosting, database, branch rule, the email sender, secrets for scheduled jobs, domain or not, and optionally the reviewer GitHub app. Ask them to do it in one sitting, early. Connect hosting and database integrations **before** writing code that reads their environment variables, then read the names the integration actually set.
 5. **Branch rule on `main`** (`templates/github/ruleset.json`): PR required, **0 approvals** (an owner can't approve their own PRs), CI checks required, no force push, no deletion. Only a repo admin can apply it.
-6. **Two environments from the start.** Merging to `main` deploys a **test site** with its own test database, which is allowed to break. A `production` branch deploys the live app and its database, and moves only when the humans publish a release (see Releases). Set up branch tracking on the hosting and database for both before the first merge, and protect `production` the same way as `main`.
+6. **Two environments from the start.** Merging to `main` deploys a **test site** with its own test database, which is allowed to break. A `production` branch deploys the live app and its database, and moves only when the humans publish a release (see Releases). Set up branch tracking on the hosting and database for both before the first merge. Protect `production` with `templates/github/production-ruleset.json`: required checks, no force push, no deletion, but no PR requirement, so the release workflow can move it.
 
 While the humans' steps are pending, keep building: test migrations against a local database, keep deploy config in the repo.
 
@@ -136,7 +136,7 @@ Keep the four tabs as Markdown tables in `docs/build/` in the repo (one file per
 - `templates/CLAUDE.md`: the app repo's rules for agents
 - `templates/sheet/*.md`: the four tabs (headers, dropdown values, rules, example rows)
 - `templates/working-notes.md`: lead agent's running notes
-- `templates/github/ci.yml`, `ruleset.json`, `pr-body.md`: repo guardrails
+- `templates/github/ci.yml`, `ruleset.json`, `production-ruleset.json`, `pr-body.md`: repo guardrails
 - `prompts/coder-task.md`, `prompts/reviewer-task.md`: messages the lead sends per task / per review round
 - `prompts/weekly-recap.md`: weekly recap routine
 - `../../agents/coder.md`, `../../agents/reviewer.md`: the subagent definitions (Claude Code plugin format)

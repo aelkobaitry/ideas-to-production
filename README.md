@@ -27,7 +27,7 @@ skills/ideas-to-production/
   templates/CLAUDE.md    the app repo's rules for agents
   templates/sheet/       the four sheet tabs: headers, dropdowns, rules, examples
   templates/working-notes.md
-  templates/github/      ci.yml, ruleset.json, pr-body.md
+  templates/github/      ci.yml, ruleset.json, production-ruleset.json, pr-body.md
   prompts/               coder-task.md, reviewer-task.md, weekly-recap.md
 ```
 
