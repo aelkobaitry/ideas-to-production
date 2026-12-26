@@ -1,4 +1,4 @@
-# app-build-flow
+# ideas-to-production
 
 A Claude skill for building an app from idea to launch with agents. The humans decide what gets built and how it looks; a coder agent and a reviewer agent work a shared task sheet top-down, every PR gets reviewed until it's approved, and anything only a human can do lands on a list with a notification.
 
@@ -19,7 +19,7 @@ Agents never build unapproved scope, never do account or settings steps, and kee
 .claude-plugin/          plugin + marketplace manifests (Claude Code)
 agents/coder.md          coder subagent
 agents/reviewer.md       reviewer subagent (read-only)
-skills/app-build-flow/
+skills/ideas-to-production/
   SKILL.md               the flow
   templates/spec.md      v1 spec outline
   templates/v1-basics.md scope check before making tasks
@@ -36,15 +36,15 @@ skills/app-build-flow/
 
 ```
 /plugin marketplace add <owner>/app-build-flow
-/plugin install app-build-flow@app-build-flow
+/plugin install ideas-to-production@ideas-to-production
 ```
 
-**Claude Code (just the skill):** copy `skills/app-build-flow/` into `~/.claude/skills/` (or a project's `.claude/skills/`), and `agents/*.md` into `~/.claude/agents/`.
+**Claude Code (just the skill):** copy `skills/ideas-to-production/` into `~/.claude/skills/` (or a project's `.claude/skills/`), and `agents/*.md` into `~/.claude/agents/`.
 
-**claude.ai:** upload `skills/app-build-flow/SKILL.md` as a skill (Settings > Capabilities > Skills). The templates and agent prompts it points to are in this repo; paste them in when the skill asks for them.
+**claude.ai:** upload `skills/ideas-to-production/SKILL.md` as a skill (Settings > Capabilities > Skills). The templates and agent prompts it points to are in this repo; paste them in when the skill asks for them.
 
 ## Use it
 
-Ask Claude something like "Let's build a habit tracker that friends can share. Use the app build flow." It starts with the spec and open questions. Once the sheet and repo exist: "Start the build."
+Ask Claude something like "Let's build a habit tracker that friends can share. Use ideas-to-production." It starts with the spec and open questions. Once the sheet and repo exist: "Start the build."
 
 Works best with a spreadsheet connector (Google Sheets) and GitHub access. Without a spreadsheet connector, the four tabs live as Markdown tables in `docs/build/` in the app's repo.

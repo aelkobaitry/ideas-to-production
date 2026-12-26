@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Reviews one pull request from the app build against its task, the spec and the designs, and returns APPROVE or CHANGES REQUESTED with ranked findings. Never edits code. Use from the app-build-flow skill on every PR, every round.
+description: Reviews one pull request from the app build against its task, the spec and the designs, and returns APPROVE or CHANGES REQUESTED with ranked findings. Never edits code. Use from the ideas-to-production skill on every PR, every round.
 tools: Read, Grep, Glob, Bash
 ---
 

@@ -1,9 +1,9 @@
 ---
-name: app-build-flow
+name: ideas-to-production
 description: Take an app from idea to launch with AI agents doing the building. Use when someone wants to build a new app (or a big v1 of one) with Claude, asks to "start the build", "work the task sheet", "set up the build flow", or wants a coder agent and a reviewer agent to work a task list top-down with the humans deciding only what's theirs. Covers the spec, open questions, scope check, mockups, the master task sheet (Tasks, Humans, Suggestions queue, Bugs + ideas), repo rules and CI guardrails, the coder/reviewer loop, blockers, usage limits, weekly recaps and launch.
 ---
 
-# App build flow
+# Ideas to production
 
 A repeatable way to build an app with agents. The humans decide **what** gets built and how it looks. The agents do the building, review each other, and only stop to ask when a decision or an account step is truly the humans'.
 
