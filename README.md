@@ -36,7 +36,7 @@ skills/ideas-to-production/
 **Claude Code (plugin):**
 
 ```
-/plugin marketplace add <owner>/app-build-flow
+/plugin marketplace add <owner>/ideas-to-production
 /plugin install ideas-to-production@ideas-to-production
 ```
 
