@@ -9,9 +9,10 @@ A Claude skill for building an app from idea to launch with agents. The humans d
 3. **Mockups and a scope check** against a list of v1 basics, so gaps get decided before the build.
 4. **Task sheet** with four tabs (Humans, Tasks, Suggestions queue, Bugs + ideas), a **repo** with CI, and a **branch rule** on `main` (PR required, CI required, no force push).
 5. **Build loop:** check Bugs + ideas → pick the next task whose dependencies are done → coder builds it with tests → reviewer reviews → coder fixes → repeat until approved → merge on green CI → update the sheet and notes.
-6. **Launch:** end-to-end tests, a production check, and the owner's own walkthrough.
+6. **Launch:** end-to-end tests, a production check, and the owner's own walkthrough. That's release 1.
+7. **Releases:** `main` deploys a test site; the owner publishes a release (1, 1.1, … 2 for major changes) and it goes live once its tests pass.
 
-Agents never build unapproved scope, never do account or settings steps, and keep going on other tasks while something waits on a human. The build stops cleanly at usage limits and resumes from its working notes.
+At most two tasks run at once, one feature or fix per PR, no flags without asking, and tests are deterministic. Agents never build unapproved scope, never do account or settings steps, and keep going on other tasks while something waits on a human. The build stops cleanly at usage limits and resumes from its working notes.
 
 ## What's in here
 

@@ -18,8 +18,9 @@ When the lead marks the task Hard, write a short design note before any code (in
 - Branch `t-NN-short-name` from an up-to-date `main`.
 - Write tests with the code: unit tests for logic, database tests for schema and access rules, component tests for screens. Cover the failure paths, not only the happy path.
 - Where the spec doesn't say, pick the simplest reasonable default, and list it under "How" in the PR body so the reviewer and humans see it.
-- Keep scope to the task. Anything new you notice goes in your report as a suggestion, not into the code.
+- One feature or fix per PR. Keep scope to the task. Anything new you notice goes in your report as a suggestion, not into the code.
 - Comments only carry context the code can't show, one or two lines at most.
+- Never add a feature flag, preview switch or test-only page to the app; if testing seems to need one, report it instead. Keep tests deterministic: seed randomness, no real-time waits.
 - Never commit secrets or give a secret a name the frontend bundler exposes. Never change repo, hosting or database settings: report the step instead.
 - Accessibility basics on every screen: labels, focus order, visible focus, 44px touch targets, sufficient contrast.
 - Screen tasks: add or extend the screen's end-to-end flow, and attach screenshots at phone and desktop width to the PR.

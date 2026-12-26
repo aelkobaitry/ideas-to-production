@@ -17,7 +17,7 @@ Formatting: bold frozen header row, wrap text, top align, "What's needed" about 
 
 | Date | Task ID | Type | What's needed | Why it matters | Status |
 | --- | --- | --- | --- | --- | --- |
-| 2027-01-05 | T-03 | Account setup | 1. Create a hosting account.<br>2. Import the repo.<br>3. Keep the default build settings. | Every PR gets a preview link and every merge to main goes live. | To do |
+| 2027-01-05 | T-03 | Account setup | 1. Create a hosting account.<br>2. Import the repo.<br>3. Set the production branch to `production`. | Every merge to main updates the test site; the live app changes only when you publish a release. | To do |
 | 2027-01-05 | T-02 | Setting | 1. Repo Settings > Rules > New branch ruleset.<br>2. Import `ruleset.json` from the build skill.<br>3. Save. | Main only takes PRs whose checks passed. | To do |
 | 2027-01-06 | T-13 | Question | Question: should an edited post move back to the top of the feed? I built "no"; it's a one-line change. | Decides what friends see first. | To do |
 
@@ -25,9 +25,9 @@ Formatting: bold frozen header row, wrap text, top align, "What's needed" about 
 
 Ask the humans to do them in one sitting, early. Each becomes a row with numbered steps.
 
-1. Hosting account, import the repo (preview per PR, production on merge).
-2. Database project, connected to hosting through its integration if one exists.
-3. Branch rule on `main` from `ruleset.json`.
+1. Hosting account, import the repo. `main` deploys the test site; the live app tracks a `production` branch.
+2. Two database projects, live and test, each connected to hosting for its own environment only, and each deploying migrations from its own branch.
+3. Branch rules on `main` and `production` from `ruleset.json`.
 4. Who sends the app's email (built-in sender limits, custom SMTP, or a domain with a mail service). Without it, sign-up confirmations and resets may not reach anyone outside the team.
 5. Secrets for scheduled jobs (e.g. a cron secret) and any server-only API keys, entered in the hosting settings.
 6. Domain: buy one now, later, or launch on the host's free address.
